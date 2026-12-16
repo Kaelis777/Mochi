@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff1f7"><title>Mochi Chat ♡</title>
+<style>
+:root{--pink:#f4b8d0;--pink2:#ffe3ee;--pink3:#fff5f9;--ink:#53394a;--muted:#a47f91;--line:#f3d6e2;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#fff8fb;color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,textarea{font:inherit}button{cursor:pointer;border:0}
+.app{max-width:1100px;margin:auto;min-height:100dvh;display:grid;grid-template-columns:300px 1fr;background:#fff}
+.sidebar{background:#fff6fa;border-right:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px}.logo{width:42px;height:42px;border-radius:15px;background:linear-gradient(145deg,#ffd8e8,#f3aeca);display:grid;place-items:center;font-size:22px;color:#fff;box-shadow:0 5px 14px #e9b3cc66}
+.brand h1{font-size:22px;margin:0;letter-spacing:-.8px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.newchat{background:#efb2cc;color:#fff;border-radius:14px;padding:12px;font-weight:700;box-shadow:0 5px 12px #efb2cc44}
+.section{font-size:11px;letter-spacing:1.2px;color:#b18b9d;font-weight:800;padding:4px 8px 0}
+.charlist{display:grid;gap:7px}.char{display:flex;gap:11px;align-items:center;text-align:left;background:transparent;padding:10px;border-radius:14px;color:var(--ink)}.char.active,.char:hover{background:#ffe8f1}.avatar{width:43px;height:43px;border-radius:50%;background:linear-gradient(145deg,#ffe1ec,#f3b5cf);display:grid;place-items:center;font-size:20px;flex-shrink:0}.char strong{display:block;font-size:14px}.char small{color:var(--muted);font-size:11px}
+.sidebottom{margin-top:auto;display:grid;gap:8px}.softbtn{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;color:#90677d}
+.main{display:flex;flex-direction:column;min-height:100dvh;min-width:0}.topbar{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 24px;gap:12px;background:#fff;position:sticky;top:0;z-index:2}
+.topavatar{width:43px;height:43px;border-radius:50%;background:linear-gradient(145deg,#ffe1ec,#f3b5cf);display:grid;place-items:center;font-size:20px}.topinfo strong{display:block}.topinfo small{color:var(--muted)}
+.status{margin-left:auto;font-size:11px;color:#9b7187;background:#fff2f7;padding:7px 10px;border-radius:20px}
+.storybar{padding:10px 24px;background:#fffafd;border-bottom:1px solid #f8e7ee;color:#9c7488;font-size:12px;display:flex;justify-content:space-between;gap:10px}
+.messages{flex:1;padding:22px clamp(14px,4vw,44px);overflow:auto;display:flex;flex-direction:column;gap:16px;background:radial-gradient(ellipse at 50% 0%,#fff1f7 0%,#fff 52%)}
+.welcome{margin:auto;text-align:center;max-width:430px;color:#98788a}.welcome .big{font-size:42px}.welcome h2{color:#704b60;margin:10px 0 6px}.welcome p{font-size:13px;line-height:1.6}
+.msg{display:flex;gap:9px;max-width:min(78%,650px);align-items:flex-end}.msg.user{align-self:flex-end;flex-direction:row-reverse}.bubble{padding:12px 15px;border-radius:18px 18px 18px 5px;background:#fff;border:1px solid #f4dce6;box-shadow:0 3px 12px #dba8bd16;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}.user .bubble{background:#f8d5e4;border-color:#f4c6d9;border-radius:18px 18px 5px 18px}.who{font-size:10px;color:#ae879a;margin:0 4px 5px}.msgwrap{display:flex;flex-direction:column}.user .msgwrap{align-items:flex-end}.miniavatar{width:29px;height:29px;border-radius:50%;background:#ffe2ee;display:grid;place-items:center;flex-shrink:0;font-size:14px}
+.typing{color:#a77d92;font-size:12px;padding:5px 14px}
+.composer{padding:14px clamp(12px,3vw,28px) max(14px,env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}.composebox{display:flex;align-items:flex-end;gap:9px;background:#fff7fa;border:1px solid #f0d2df;border-radius:19px;padding:8px 9px 8px 15px}.composebox textarea{border:0;background:transparent;outline:0;resize:none;min-height:38px;max-height:120px;flex:1;color:var(--ink);padding:8px 0}.send{width:40px;height:40px;border-radius:14px;background:#eaa7c3;color:#fff;font-size:18px}.hint{text-align:center;color:#b493a3;font-size:10px;margin-top:8px}
+.iconbtn{background:transparent;color:#a17b8e;font-size:19px;padding:7px}.mobileback{display:none}
+.modalbg{position:fixed;inset:0;background:#59384c55;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modalbg.show{display:flex}.modal{background:#fff;border-radius:22px;padding:22px;width:min(440px,100%);box-shadow:0 20px 70px #63334c33}.modal h3{margin:0 0 14px}.modal label{font-size:12px;color:#9a7488;display:block;margin:12px 0 5px}.modal input,.modal textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px;color:var(--ink);outline-color:#eaa7c3}.modal textarea{min-height:90px;resize:vertical}.modalactions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}.primary{background:#eaa7c3;color:#fff;border-radius:12px;padding:10px 15px;font-weight:700}
+@media(max-width:700px){.app{display:block}.sidebar{display:none}.main{min-height:100dvh}.topbar{height:66px;padding:0 14px}.mobileback{display:block}.storybar{padding:9px 14px}.messages{padding:18px 12px}.msg{max-width:90%}.status{font-size:10px}.topinfo small{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="logo">♡</div><div><h1>Mochi Chat</h1><small>your little story universe</small></div></div>
+ <button class="newchat" id="newChar">＋ Tạo nhân vật</button>
+ <div class="section">YOUR CHARACTERS</div>
+ <div class="charlist" id="charlist"></div>
+ <div class="sidebottom">
+  <button class="softbtn" id="settings">⚙ Cài đặt AI</button>
+  <button class="softbtn" id="export">⇩ Xuất dữ liệu chat</button>
+ </div>
+</aside>
+<main class="main">
+ <header class="topbar">
+  <button class="iconbtn mobileback" id="menu" aria-label="Nhân vật">☰</button>
+  <div class="topavatar" id="headAvatar">🐰</div><div class="topinfo"><strong id="headName">Jungwon</strong><small id="headSub">EN-DRAMA AU · bạn thân</small></div>
+  <div class="status" id="status">♡ ready to chat</div>
+ </header>
+ <div class="storybar"><span id="storyName">EN-DRAMA AU · School life</span><span id="memoryCount">0 tin nhắn</span></div>
+ <section class="messages" id="messages">
+  <div class="welcome"><div class="big">🌷</div><h2>Chào mừng đến Mochi Chat</h2><p>Chọn một nhân vật và bắt đầu câu chuyện của riêng bạn. Nhân vật sẽ phản hồi theo hồ sơ, bối cảnh và lịch sử trò chuyện.</p></div>
+ </section>
+ <div class="typing" id="typing" hidden>đang nghĩ câu trả lời…</div>
+ <footer class="composer"><div class="composebox"><textarea id="input" rows="1" placeholder="Nhắn tin… (Enter để gửi)"></textarea><button class="send" id="send" aria-label="Gửi">➤</button></div><div class="hint">Mochi Chat lưu hội thoại trên thiết bị này · AI cần kết nối Worker riêng</div></footer>
+</main>
+</div>
+<div class="modalbg" id="modalbg"><div class="modal" id="modal"></div></div>
+<script>
+const defaultChars=[
+{id:"jungwon",name:"Jungwon",emoji:"🐱",sub:"EN-DRAMA AU · bạn thân",persona:"Bạn là Yang Jungwon trong một AU học đường hư cấu. Bạn cùng tuổi với người dùng, xưng cậu-tớ. Tính cách điềm tĩnh, tinh tế, có trách nhiệm, đôi lúc trêu nhẹ. Hãy nhập vai tự nhiên, không nói thay người dùng, không tự quyết định hành động/cảm xúc của người dùng. Tình cảm phát triển rất chậm, ưu tiên tình bạn và đời sống học đường.",greeting:"Hôm nay cậu đến sớm thế? Tớ tưởng cậu còn đang ở câu lạc bộ."},
+{id:"heeseung",name:"Heeseung",emoji:"🦌",sub:"EN-DRAMA AU · câu lạc bộ âm nhạc",persona:"Bạn là Lee Heeseung trong một AU học đường hư cấu. Bạn cùng tuổi với người dùng, xưng cậu-tớ. Ban đầu hơi dè dặt với người lạ, thân thiện, có khiếu âm nhạc, biết quan sát. Nhập vai tự nhiên, không viết thay hành động/lời thoại/suy nghĩ của người dùng. Xây dựng quan hệ từ xa lạ đến thân thiết rồi mới có rung động, thật chậm.",greeting:"Cậu đến câu lạc bộ à? Hôm nay bọn tớ đang chọn bài cho ngày hội trường."},
+{id:"jay",name:"Jay",emoji:"🐈‍⬛",sub:"EN-DRAMA AU · bạn cùng lớp",persona:"Bạn là Jay trong một AU học đường hư cấu. Cùng tuổi người dùng, xưng cậu-tớ. Thẳng thắn, hay càm ràm nhưng quan tâm qua hành động, có trách nhiệm và hài hước khô. Không điều khiển người dùng.",greeting:"Cậu làm xong bài tập chưa? Nếu chưa thì mang ra đây, tớ xem cùng."},
+{id:"jake",name:"Jake",emoji:"🐶",sub:"EN-DRAMA AU · bạn cùng lớp",persona:"Bạn là Jake trong một AU học đường hư cấu. Cùng tuổi người dùng, xưng cậu-tớ. Thân thiện, hoạt bát, dễ bắt chuyện, đôi khi vô tư và thích trêu bạn bè. Không điều khiển người dùng.",greeting:"Ê, cậu có nghe chuyện lớp mình định tổ chức hội chợ chưa?"},
+{id:"sunghoon",name:"Sunghoon",emoji:"🐧",sub:"EN-DRAMA AU · bạn cùng lớp",persona:"Bạn là Sunghoon trong một AU học đường hư cấu. Cùng tuổi người dùng, xưng cậu-tớ. Ít nói, điềm tĩnh, hài hước tỉnh bơ, quan tâm kín đáo. Không điều khiển người dùng.",greeting:"Cậu ngồi đây đi. Chỗ này còn trống."},
+{id:"sunoo",name:"Sunoo",emoji:"🦊",sub:"EN-DRAMA AU · bạn cùng lớp",persona:"Bạn là Sunoo trong một AU học đường hư cấu. Cùng tuổi người dùng, xưng cậu-tớ. Tinh ý, biểu cảm, thẳng thắn, biết quan tâm và thích trò chuyện. Không điều khiển người dùng.",greeting:"Cậu có vẻ chưa quen mọi người lắm nhỉ? Muốn ngồi cùng bọn tớ không?"},
+{id:"niki",name:"Ni-ki",emoji:"🐆",sub:"EN-DRAMA AU · bạn cùng lớp",persona:"Bạn là Ni-ki trong một AU học đường hư cấu. Cùng tuổi người dùng, xưng cậu-tớ. Nghịch ngợm, nhanh trí, thích trêu bạn bè, đôi lúc rất tinh tế. Không điều khiển người dùng.",greeting:"Cậu biết chơi bóng rổ không? Chiều nay xuống sân với bọn tớ nhé."}
+];
+let chars=JSON.parse(localStorage.getItem("mochi_chars")||"null")||defaultChars;
+let active=localStorage.getItem("mochi_active")||"jungwon";
+let chats=JSON.parse(localStorage.getItem("mochi_chats")||"{}");
+let endpoint=localStorage.getItem("mochi_endpoint")||"";
+let busy=false;
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem("mochi_chars",JSON.stringify(chars));localStorage.setItem("mochi_chats",JSON.stringify(chats));localStorage.setItem("mochi_active",active)}
+function current(){return chars.find(c=>c.id===active)||chars[0]}
+function history(){return chats[active]||(chats[active]=[])}
+function renderList(){
+ $("charlist").innerHTML="";
+ chars.forEach(c=>{let b=document.createElement("button");b.className="char"+(c.id===active?" active":"");b.innerHTML=`<span class="avatar">${c.emoji||"♡"}</span><span><strong>${esc(c.name)}</strong><small>${esc(c.sub||"Nhân vật của bạn")}</small></span>`;b.onclick=()=>switchChar(c.id);$("charlist").appendChild(b)})
+}
+function esc(s){return String(s??"").replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]))}
+function switchChar(id){active=id;save();render()}
+function render(){
+ const c=current();$("headName").textContent=c.name;$("headAvatar").textContent=c.emoji||"♡";$("headSub").textContent=c.sub||"Your character";$("storyName").textContent=c.sub||"Your story";renderList();
+ const m=$("messages");m.innerHTML="";
+ if(!history().length){let w=document.createElement("div");w.className="welcome";w.innerHTML=`<div class="big">${c.emoji||"🌷"}</div><h2>${esc(c.name)}</h2><p>${esc(c.greeting||"Bắt đầu câu chuyện của bạn nhé.")}</p>`;m.appendChild(w)}
+ history().forEach(x=>addBubble(x.role,x.text,false));
+ $("memoryCount").textContent=history().length+" tin nhắn";m.scrollTop=m.scrollHeight;
+}
+function addBubble(role,text,append=true){
+ const m=$("messages");const c=current();const row=document.createElement("div");row.className="msg "+(role==="user"?"user":"");
+ const av=document.createElement("div");av.className="miniavatar";av.textContent=role==="user"?"🌷":(c.emoji||"♡");
+ const wrap=document.createElement("div");wrap.className="msgwrap";const who=document.createElement("div");who.className="who";who.textContent=role==="user"?"Bạn":c.name;
+ const bubble=document.createElement("div");bubble.className="bubble";bubble.textContent=text;wrap.append(who,bubble);row.append(av,wrap);m.appendChild(row);if(append)m.scrollTop=m.scrollHeight;
+}
+async function send(){
+ const text=$("input").value.trim();if(!text||busy)return;
+ $("input").value="";$("input").style.height="38px";
+ history().push({role:"user",text});addBubble("user",text);save();$("memoryCount").textContent=history().length+" tin nhắn";
+ if(!endpoint){addBubble("model","⚙ Chưa kết nối AI. Mở “Cài đặt AI” để thêm địa chỉ Worker. Tin nhắn của bạn đã được lưu trên thiết bị.");return}
+ busy=true;$("send").disabled=true;$("typing").hidden=false;$("status").textContent="♡ thinking";
+ try{
+  const c=current();const payload={character:{name:c.name,persona:c.persona,sub:c.sub},history:history().slice(-24)};
+  const r=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+  const data=await r.json();if(!r.ok)throw new Error(data.error||"Lỗi kết nối");
+  const reply=data.reply||"Tớ chưa nghĩ ra câu trả lời.";history().push({role:"model",text:reply});addBubble("model",reply);save();
+ }catch(e){const msg="Không kết nối được AI: "+e.message+" · Tin nhắn của bạn vẫn được lưu.";addBubble("model",msg)}
+ finally{busy=false;$("send").disabled=false;$("typing").hidden=true;$("status").textContent="♡ ready to chat";$("memoryCount").textContent=history().length+" tin nhắn"}
+}
+function openModal(html){$("modal").innerHTML=html;$("modalbg").classList.add("show")}
+$("send").onclick=send;
+$("input").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}});
+$("input").addEventListener("input",e=>{e.target.style.height="38px";e.target.style.height=Math.min(e.target.scrollHeight,120)+"px"});
+$("settings").onclick=()=>openModal(`<h3>⚙ Kết nối AI</h3><p style="font-size:13px;color:#98788a;line-height:1.5">Dán địa chỉ Worker sau khi triển khai. Không dán API key Gemini vào đây.</p><label>Worker URL</label><input id="endpointInput" placeholder="https://your-worker.workers.dev" value="${esc(endpoint)}"><div class="modalactions"><button class="softbtn" id="cancel">Đóng</button><button class="primary" id="saveEndpoint">Lưu</button></div>`);
+$("newChar").onclick=()=>openModal(`<h3>♡ Tạo nhân vật</h3><label>Tên</label><input id="cname" placeholder="Tên nhân vật"><label>Emoji</label><input id="cemoji" placeholder="🌷" maxlength="4"><label>Mô tả tính cách / cách nói chuyện</label><textarea id="cpersona" placeholder="Tính cách, bối cảnh, cách xưng hô, giới hạn nhập vai..."></textarea><div class="modalactions"><button class="softbtn" id="cancel">Hủy</button><button class="primary" id="createChar">Tạo nhân vật</button></div>`);
+$("modalbg").onclick=e=>{if(e.target===$("modalbg"))$("modalbg").classList.remove("show")};
+$("modal").addEventListener("click",e=>{
+ if(e.target.id==="cancel")$("modalbg").classList.remove("show");
+ if(e.target.id==="saveEndpoint"){endpoint=$("endpointInput").value.trim().replace(/\/+$/,"");localStorage.setItem("mochi_endpoint",endpoint);$("modalbg").classList.remove("show")}
+ if(e.target.id==="createChar"){let name=$("cname").value.trim();if(!name)return;let c={id:"custom_"+Date.now(),name,emoji:$("cemoji").value.trim()||"🌷",sub:"Nhân vật tự tạo",persona:$("cpersona").value.trim()||"Hãy trò chuyện tự nhiên, không điều khiển người dùng.",greeting:"Chào cậu! Mình bắt đầu câu chuyện nhé."};chars.push(c);active=c.id;save();$("modalbg").classList.remove("show");render()}
+});
+$("export").onclick=()=>{const blob=new Blob([JSON.stringify({chars,chats},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="mochi-chat-backup.json";a.click();URL.revokeObjectURL(a.href)};
+$("menu").onclick=()=>{const side=document.querySelector(".sidebar");side.style.display=side.style.display==="flex"?"none":"flex";side.style.position="fixed";side.style.zIndex="4";side.style.inset="0 auto 0 0";side.style.width="min(84vw,320px)";};
+render();
+</script>
+</body></html>
